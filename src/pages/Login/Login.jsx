@@ -92,9 +92,9 @@ const Login = () => {
             className="mb-1"
           />
           <div className="flex justify-end mt-1">
-            <a href="#" className="text-sm font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
+            <Link to="/forgot-password" name="forgot-password" id="forgot-password-link" className="text-sm font-medium text-indigo-600 hover:text-indigo-500 transition-colors">
               Forgot your password?
-            </a>
+            </Link>
           </div>
         </div>
 

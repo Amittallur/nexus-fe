@@ -8,6 +8,8 @@ import MainLayout from '../layouts/MainLayout';
 // Public Pages
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
+import ForgotPassword from '../pages/ForgotPassword/ForgotPassword';
+import ResetPassword from '../pages/ResetPassword/ResetPassword';
 
 // Protected Pages
 import Dashboard from '../pages/Dashboard/Dashboard';
@@ -28,6 +30,14 @@ export const router = createBrowserRouter([
       {
         path: '/register',
         element: <Register />,
+      },
+      {
+        path: '/forgot-password',
+        element: <ForgotPassword />,
+      },
+      {
+        path: '/reset-password/:token',
+        element: <ResetPassword />,
       },
       {
         // Protected routes wrapper
