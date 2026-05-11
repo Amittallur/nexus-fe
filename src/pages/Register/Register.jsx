@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import AuthLayout from '../../layouts/AuthLayout';
 import InputField from '../../components/common/InputField';
@@ -11,6 +11,9 @@ const Register = () => {
   const [error, setError] = useState('');
   const { register, googleLogin } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || '/dashboard';
 
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -21,7 +24,7 @@ const Register = () => {
     setError('');
     try {
       await register(formData.name, formData.email, formData.password);
-      navigate('/');
+      navigate(from, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     }
@@ -30,7 +33,7 @@ const Register = () => {
   const handleGoogleSuccess = async (credentialResponse) => {
     try {
       await googleLogin(credentialResponse.credential);
-      navigate('/');
+      navigate(from, { replace: true });
     } catch (err) {
       setError('Google registration failed');
     }
